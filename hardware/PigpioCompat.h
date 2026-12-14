@@ -37,4 +37,8 @@ inline int i2c_read_byte_data(int, unsigned, unsigned) { return -1; }
 inline int i2c_read_i2c_block_data(int, unsigned, unsigned, char*, unsigned) { return -1; }
 inline int i2c_write_byte_data(int, unsigned, unsigned, unsigned) { return -1; }
 
+inline int spi_open(int, unsigned, unsigned, unsigned) { return 0; }
+inline int spi_close(int, unsigned) { return 0; }
+inline int spi_write(int, unsigned, char*, unsigned) { return 0; }
+
 #endif

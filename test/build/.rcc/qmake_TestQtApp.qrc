@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/TestQtApp">
+    <file alias="qmldir">/home/quanghaictu/DATN_dashboard_car/test/build/TestQtApp/qmldir</file>
+  </qresource>
+</RCC>
+

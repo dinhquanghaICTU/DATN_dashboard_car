@@ -1,0 +1,5 @@
+module TestQtApp
+typeinfo test_qt_app.qmltypes
+prefer :/TestQtApp/
+Main 1.0 Main.qml
+

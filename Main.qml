@@ -90,6 +90,7 @@ Window {
     function finishIntro() {
         if (!introActive) return
         introActive = false
+        ledCtrl.setIntroActive(false)
     }
 
     Connections {

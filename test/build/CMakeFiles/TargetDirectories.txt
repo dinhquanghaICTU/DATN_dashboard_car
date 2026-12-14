@@ -1,0 +1,15 @@
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_qmltyperegistration.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/all_qmltyperegistrations.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_qmllint.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_qmllint_json.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_qmllint_module.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/all_qmllint.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/all_qmllint_json.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/all_qmllint_module.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_tooling.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_qmlimportscan.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/edit_cache.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/rebuild_cache.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_autogen_timestamp_deps.dir
+/home/quanghaictu/DATN_dashboard_car/test/build/CMakeFiles/test_qt_app_autogen.dir

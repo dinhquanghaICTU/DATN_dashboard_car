@@ -1,0 +1,14 @@
+-rootPath
+/home/quanghaictu/DATN_dashboard_car/test
+-cmake-output
+-output-file
+/home/quanghaictu/DATN_dashboard_car/test/build/.qt_plugins/Qt6_QmlPlugins_Imports_test_qt_app.cmake
+-importPath
+/home/quanghaictu/DATN_dashboard_car/test/build/TestQtApp
+-importPath
+/home/quanghaictu/DATN_dashboard_car/test/build
+-importPath
+/home/quanghaictu/Qt6Cross/qt6/pi/./qml
+-qrcFiles
+/home/quanghaictu/DATN_dashboard_car/test/build/.rcc/qmake_TestQtApp.qrc
+/home/quanghaictu/DATN_dashboard_car/test/build/.rcc/test_qt_app_raw_qml_0.qrc

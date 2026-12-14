@@ -32,3 +32,4 @@ sleep 2
 echo "Checking app log on Pi..."
 sshpass -p "$PI_PASS" ssh -o StrictHostKeyChecking=no "$PI_USER@$PI_IP" "cat /tmp/app.log"
 echo "Deployment successful!"
+

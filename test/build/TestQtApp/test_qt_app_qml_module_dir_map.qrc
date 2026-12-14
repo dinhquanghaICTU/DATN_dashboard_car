@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="/TestQtApp">/home/quanghaictu/DATN_dashboard_car/test/build/TestQtApp</file>
+
+  </qresource>
+</RCC>

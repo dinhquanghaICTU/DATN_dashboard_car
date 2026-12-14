@@ -9,6 +9,7 @@
 #include <QUrl>
 #include <QFile>
 #include <QProcess>
+#include <QTimer>
 #include <unistd.h>
 #include <csignal>
 #include "hardware/PigpioCompat.h"
@@ -186,7 +187,63 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.load(url);
 
+    // Play startup intro video with mpv (Pi Qt6 build does not ship QML QtMultimedia)
+    // and run Audi-style LED chase animation in sync until the video finishes.
+    const QString introVideoPath = QStringLiteral("/tmp/datn_intro.mp4");
+    if (!QFile::exists(introVideoPath)) {
+        QFile resVideo(QStringLiteral(":/DATN_dashboard_car/assets/intro.mp4"));
+        if (resVideo.open(QIODevice::ReadOnly)) {
+            QFile outVideo(introVideoPath);
+            if (outVideo.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                outVideo.write(resVideo.readAll());
+                outVideo.close();
+            }
+            resVideo.close();
+        }
+    }
+
+    QProcess* introProc = nullptr;
+    if (QFile::exists(introVideoPath)) {
+        lights->setIntroActive(true);
+        introProc = new QProcess(&app);
+        auto stopIntro = [lights]() {
+            lights->setIntroActive(false);
+        };
+        QObject::connect(introProc,
+                         QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+                         lights,
+                         [stopIntro](int, QProcess::ExitStatus) { stopIntro(); });
+        QObject::connect(introProc, &QProcess::errorOccurred,
+                         lights,
+                         [stopIntro](QProcess::ProcessError err) {
+                             qWarning() << "[Intro] mpv error:" << err;
+                             stopIntro();
+                         });
+        introProc->start(QStringLiteral("mpv"), {
+            QStringLiteral("--fs"),
+            QStringLiteral("--no-osc"),
+            QStringLiteral("--no-osd-bar"),
+            QStringLiteral("--no-input-default-bindings"),
+            QStringLiteral("--really-quiet"),
+            QStringLiteral("--ontop"),
+            QStringLiteral("--keep-open=no"),
+            QStringLiteral("--mute=yes"),
+            introVideoPath
+        });
+        QTimer::singleShot(12000, lights, [introProc, stopIntro]() {
+            if (introProc->state() != QProcess::NotRunning) {
+                introProc->kill();
+            }
+            stopIntro();
+        });
+    }
+
     int ret = app.exec();
+
+    if (introProc && introProc->state() != QProcess::NotRunning) {
+        introProc->kill();
+        introProc->waitForFinished(1000);
+    }
 
     QMetaObject::invokeMethod(motor, "stop", Qt::BlockingQueuedConnection);
     lights->allOff();

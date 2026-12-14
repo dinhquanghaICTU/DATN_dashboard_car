@@ -1,0 +1,164 @@
+{
+    "classes": [
+        {
+            "className": "WorkerThread",
+            "object": true,
+            "qualifiedClassName": "WorkerThread",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "tickCount",
+                            "type": "int"
+                        },
+                        {
+                            "name": "simSpeed",
+                            "type": "double"
+                        }
+                    ],
+                    "name": "tickGenerated",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QThread"
+                }
+            ]
+        },
+        {
+            "className": "TestBackend",
+            "methods": [
+                {
+                    "access": "public",
+                    "name": "onQmlButtonClicked",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "qtVersion",
+                    "read": "qtVersion",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "cpuArch",
+                    "read": "cpuArch",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "name": "osName",
+                    "read": "osName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "name": "tickCount",
+                    "notify": "dataChanged",
+                    "read": "tickCount",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "name": "simSpeed",
+                    "notify": "dataChanged",
+                    "read": "simSpeed",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "double",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "name": "buttonClicks",
+                    "notify": "buttonClicksChanged",
+                    "read": "buttonClicks",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "TestBackend",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "dataChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "buttonClicksChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "tickCount",
+                            "type": "int"
+                        },
+                        {
+                            "name": "simSpeed",
+                            "type": "double"
+                        }
+                    ],
+                    "name": "onTickGenerated",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "TestBackend.h",
+    "outputRevision": 68
+}
